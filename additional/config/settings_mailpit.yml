@@ -1,0 +1,55 @@
+application:
+  name: Disney Movie Collector Mailpit Demo
+  log_level: info
+
+source:
+  url: "https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films"
+  timeout: 15
+  user_agent: "DisneyMovieCollector/1.0 (Educational Ruby project)"
+  table_selector: "table.wikitable"
+  table_index: 0
+  row_selector: "tr"
+  fields:
+    title:
+      selector: "th:nth-child(1)"
+      type: string
+    url:
+      selector: "th:nth-child(1) a"
+      attribute: href
+      type: url
+
+database:
+  adapter: sqlite
+  path: "data/mail_demo.sqlite3"
+  table: movies
+  unique_field: url
+
+output:
+  directory: "output/mail_demo"
+  formats: [json, csv, yaml]
+
+images:
+  enabled: false
+
+archive:
+  enabled: true
+  path: "output/mail_demo/movies.zip"
+
+delivery:
+  enabled: true
+  from: "collector@example.test"
+  to: "student@example.test"
+  subject: "Результати Disney Movie Collector"
+  body: "Архів із результатами збирання даних додано до цього листа."
+  spool_directory: "output/mail_jobs"
+  smtp:
+    address: "127.0.0.1"
+    port: 1025
+    domain: "localhost"
+    tls: none
+    authentication: none
+    open_timeout: 5
+    read_timeout: 10
+
+logging:
+  path: "logs/mail_demo.log"

@@ -1,0 +1,78 @@
+application:
+  name: Disney Movie Collector
+  log_level: info
+
+source:
+  url: "https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films"
+  timeout: 15
+  user_agent: "DisneyMovieCollector/1.0 (Educational Ruby project)"
+  table_selector: "table.wikitable"
+  table_index: 0
+  row_selector: "tr"
+
+  fields:
+    title:
+      selector: "th:nth-child(1)"
+      type: string
+
+    release_date:
+      selector: "td:nth-child(2)"
+      type: string
+
+    directors:
+      selector: "td:nth-child(3)"
+      type: string
+
+    writers:
+      selector: "td:nth-child(4)"
+      type: string
+
+    based_on:
+      selector: "td:nth-child(5)"
+      type: string
+
+    producers:
+      selector: "td:nth-child(6)"
+      type: string
+
+    composers:
+      selector: "td:nth-child(7)"
+      type: string
+
+    url:
+      selector: "th:nth-child(1) a"
+      attribute: href
+      type: url
+
+database:
+  adapter: sqlite
+  path: "data/movies.sqlite3"
+  table: movies
+  unique_field: url
+
+output:
+  directory: "output"
+  formats:
+    - json
+    - csv
+    - yaml
+
+images:
+  enabled: true
+  directory: "output/images"
+  page_field: url
+  selector: ".infobox-image img"
+  attribute: src
+  timeout: 15
+  delay: 0.5
+  workers: 4
+
+archive:
+  enabled: true
+  path: "output/movies.zip"
+
+delivery:
+  enabled: false
+
+logging:
+  path: "logs/application.log"

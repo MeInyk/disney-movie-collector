@@ -1,0 +1,28 @@
+# Ruby and Bundler
+.bundle/
+vendor/bundle/
+
+# Databases
+/data/*.sqlite3
+/data/*.sqlite3-*
+
+# Logs
+/logs/*.log
+
+# Generated files
+/output/*
+
+# Temporary files
+/tmp/
+*.tmp
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
